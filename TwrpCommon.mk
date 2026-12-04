@@ -5,12 +5,7 @@ PRODUCT_PACKAGES += \
     fastbootd.recovery
 
 PRODUCT_PACKAGES += \
-    bc_recovery \
-    e2fsck.recovery \
     e2fsdroid.recovery \
-    mke2fs.recovery \
-    tune2fs.recovery \
-    resize2fs.recovery
 
 PRODUCT_PACKAGES += \
     ld-android.recovery \
@@ -240,19 +235,7 @@ endif
 ifneq ($(wildcard external/pcre/Android.mk),)
 PRODUCT_PACKAGES += libpcre.recovery
 endif
-ifeq ($(call twrp_scalar,$(TW_INCLUDE_NTFS_3G)),true)
-PRODUCT_PACKAGES += \
-    mount.ntfs_recovery \
-    fsck.ntfs_recovery \
-    mkfs.ntfs_recovery \
-    libntfs-3g_recovery \
-    libfuse-lite_recovery
-else
-PRODUCT_PACKAGES += \
-    ntfs-3g.recovery \
-    ntfsfix.recovery \
-    mkntfs.recovery
-endif
+
 ifneq ($(call twrp_scalar,$(BOARD_HAS_NO_REAL_SDCARD)),true)
 PRODUCT_PACKAGES += sgdisk.recovery
 endif
